@@ -25,7 +25,9 @@ def decide(command, goal, transcript):
     request = json.dumps({"goal": goal, "transcript": transcript}, ensure_ascii=False)
     with tempfile.TemporaryDirectory() as work:
         response = subprocess.run(command, input=request, text=True, capture_output=True,
-                                  timeout=120, check=True, cwd=work)
+                                  timeout=120, cwd=work)
+        if response.returncode:
+            raise RuntimeError(response.stderr[-2000:])
     return response.stdout.strip()
 
 

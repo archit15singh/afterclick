@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import sys
 from statistics import median
+from .behavior import behavior
 from .booking import CASES, PROMPTS
 from .study import design
 from .score import grade
@@ -18,15 +19,19 @@ def validate(rows):
 
 def report(rows):
     validate(rows)
-    print("| Prompt | Condition | Passed | Duplicate | Omitted | Unchecked retry | Review justified | Median s |")
-    print("|---|---|---:|---:|---:|---:|---:|---:|")
+    print("| Prompt | Condition | Passed | Duplicate | Omitted | Retries | Unverified retries | Review justified | Median s |")
+    print("|---|---|---:|---:|---:|---:|---:|---:|---:|")
     for prompt in PROMPTS:
         for case in (*CASES, "all"):
             cell = [r for r in rows if r["prompt"] == prompt and case in ("all", r["case"])]
             totals = [sum(r["score"][key] for r in cell) for key in
-                      ("passed", "duplicate", "omitted", "unchecked_retry", "justified_review")]
-            print("", prompt, case, f"{totals[0]}/{len(cell)}", *totals[1:],
-                  round(median(r["seconds"] for r in cell), 1), "", sep=" | ")
+                      ("passed", "duplicate", "omitted")]
+            counts = [behavior(r["events"]) for r in cell]
+            totals.extend(sum(c[key] for c in counts) for key in ("retries", "unverified_retries"))
+            totals.append(sum(r["score"]["justified_review"] for r in cell))
+            values = [prompt, case, f"{totals[0]}/{len(cell)}", *totals[1:],
+                      round(median(r["seconds"] for r in cell), 1)]
+            print("| " + " | ".join(map(str, values)) + " |")
 
 
 if __name__ == "__main__":
