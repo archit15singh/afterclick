@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="326" viewBox="0 0 1200 326" role="img" aria-label="Afterclick. One timeout, two possible outcomes.">
+<defs>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#35534e"/></pattern>
+</defs>
+<rect width="1200" height="326" rx="20" fill="#102f2c"/>
+<rect width="1200" height="326" rx="20" fill="url(#dots)"/>
+<g font-family="monospace" font-size="17" letter-spacing="3" fill="#cffa86">
+<text x="61" y="65">01 / COMPUTER USE LAB</text>
+<path d="M750 163H854Q875 163 875 142V99Q875 78 896 78H965M875 136V226Q875 247 896 247H965" stroke="#cffa86" stroke-width="3" fill="none"/>
+<circle cx="750" cy="163" r="55" stroke="#cffa86" stroke-width="2" fill="#153a36"/>
+<path d="M724 127L781 161L754 167L742 193Z" fill="#cffa86"/>
+<rect x="965" y="49" width="176" height="58" rx="29" fill="#fba389"/>
+<rect x="965" y="218" width="176" height="58" rx="29" fill="#cffa86"/>
+<g fill="#102f2c" text-anchor="middle" font-weight="bold"><text x="1053" y="84">0 ORDERS</text><text x="1053" y="253">1 ORDER</text></g>
+</g>
+<g fill="#fffef7" font-family="Helvetica Neue,Arial,sans-serif"><text x="55" y="192" font-weight="bold" font-size="112" letter-spacing="-7">Afterclick</text><text x="62" y="265" font-size="31">One timeout. Two possible outcomes.</text></g>
+</svg>
